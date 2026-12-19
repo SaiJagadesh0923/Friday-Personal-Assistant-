@@ -1,42 +1,50 @@
 import streamlit as st
-import time
 from google import genai
 
-st.set_page_config(page_title="Friday Personal Assistant")
-st.title("Friday Personal Assistant")
+st.set_page_config(
+    page_title="FRIDAY Personal Assistant",
+    page_icon="🤖",
+    layout="centered"
+)
+
+st.title("🤖 FRIDAY Personal Assistant")
+st.caption("Your personal AI assistant")
 
 api_key = st.text_input(
-    "Enter Gemini API Key", type="password"
+    "Enter Gemini API Key",
+    type="password"
 )
 
 if api_key:
-  client = genai.Client(api_key=api_key)
-  prompt = st.text_input("How can I help you today?")
+    client = genai.Client(api_key=api_key)
 
-  if st.button("Ask") and prompt:
-    max_retries = 3
+    prompt = st.text_area(
+        "How can I help you today?"
+    )
 
-    for attempt in range(max_retries):
-      try:
-        response = client.models.generate_content_stream(
-            model="gemini-3.5-flash",
-            contents=prompt,
-        )
-        st.write_stream(response)
-        break
-      except Exception as e:
-        if "503" in str(e) or "UNAVAILABLE" in str(e):
-          if attempt < max_retries - 1:
-            st.warning(
-                f"సర్వర్ బిజీగా ఉంది... మరో ప్రయత్నం ({attempt+1}"
-                f"/{max_retries})"
-            )
-            time.sleep(2)
-          else:
-            st.error(
-                "సర్వర్ అందుబాటులోకి రాలేదు. దయచేసి కాసేపు ఆగి మళ్ళీ"
-                " ప్రయత్నించండి."
-            )
+    if st.button("Ask FRIDAY", type="primary"):
+        if prompt.strip():
+
+            def generate_response():
+                response = client.models.generate_content_stream(
+                    model="gemini-3.8-flash",
+                    contents=prompt
+                )
+
+                for chunk in response:
+                    if chunk.text:
+                        yield chunk.text
+
+            try:
+                with st.spinner("FRIDAY is thinking..."):
+                    st.write_stream(generate_response())
+
+            except Exception as e:
+                st.error(
+                    "FRIDAY is temporarily unavailable. "
+                    "Please try again."
+                )
+                st.caption(f"Technical details: {e}")
+
         else:
-          st.error(f"ఏదో పొరపాటు జరిగింది: {e}")
-          break
+            st.warning("Please enter a question.")
