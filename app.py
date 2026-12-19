@@ -27,7 +27,7 @@ if api_key:
 
             def generate_response():
                 response = client.models.generate_content_stream(
-                    model="gemini-3.8-flash",
+                    model="gemini-3.1-flash-lite",
                     contents=prompt
                 )
 
