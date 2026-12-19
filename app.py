@@ -19,7 +19,7 @@ if api_key:
     for attempt in range(max_retries):
       try:
         response = client.models.generate_content_stream(
-            model="gemini-1.5-flash",
+            model="gemini-3.5-flash",
             contents=prompt,
         )
         st.write_stream(response)
