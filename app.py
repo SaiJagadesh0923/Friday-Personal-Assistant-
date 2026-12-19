@@ -11,8 +11,8 @@ if api_key:
     prompt = st.text_input("How can I help you today?")
 
     if st.button("Ask") and prompt:
-        response = client.models.generate_content(
+        response = client.models.generate_content_stream(
             model="gemini-1.5-flash",
             contents=prompt,
         )
-        st.write(response.text)
+        st.write(response)
