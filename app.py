@@ -1,4 +1,5 @@
-import google.generativeai as genai
+import streamlit as st
+from google import genai
 
 st.set_page_config(page_title="Friday Personal Assistant")
 st.title("Friday Personal Assistant")
@@ -6,11 +7,12 @@ st.title("Friday Personal Assistant")
 api_key = st.text_input("Enter Gemini API Key", type="password")
 
 if api_key:
-    genai.configure(api_key=api_key)
-    model = genai.GenerativeModel('gemini-pro')
-
+    client = genai.Client(api_key=api_key)
     prompt = st.text_input("How can I help you today?")
-    if st.button("Ask"):
-        if prompt:
-            response = model.generate_content(prompt)
-            st.write(response.text)
+
+    if st.button("Ask") and prompt:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
+        st.write(response.text)
