@@ -12,7 +12,7 @@ if api_key:
 
     if st.button("Ask") and prompt:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash",
             contents=prompt,
         )
         st.write(response.text)
